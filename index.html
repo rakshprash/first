@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hey 💕</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',system-ui,-apple-system;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("https://www.shutterstock.com/image-vector/various-red-heart-doodles-on-260nw-2569479107.jpg") center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.95);
+  width:380px;
+  padding:40px 32px;
+  border-radius:32px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  animation:pop .8s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pop{
+  from{transform:scale(.8) translateY(40px);opacity:0}
+  to{transform:scale(1) translateY(0);opacity:1}
+}
+
+h1{
+  font-size:30px;
+  color:#ff2f6d;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:17px;
+  color:#555;
+  margin-bottom:28px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#ff4d6d,#ff758c);
+  color:white;
+  box-shadow:0 12px 25px rgba(255,77,109,.45);
+}
+
+#yesBtn:hover{
+  transform:translateY(-2px) scale(1.05);
+}
+
+#noBtn{
+  background:#eee;
+  color:#555;
+  box-shadow:0 8px 18px rgba(0,0,0,.15);
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "Prashanth";
+const sender = params.get("sender") || "Rakshitha";
+
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+title.innerText =` Hey ${name} 💕 `;
+subtitle.innerText =` ${sender} wants to ask you something...`;
+
+yesBtn.onclick = () => {
+  window.location.href =
+    `valentine.html?name=${name}&sender=${sender}`;
+};
+
+/* NO BUTTON — ESCAPE THEN RETURN */
+let resetTimeout;
+function escapeAndReturn(){
+  clearTimeout(resetTimeout);
+
+  const x = Math.random()*200 - 100;
+  const y = Math.random()*120 - 60;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+
+  resetTimeout = setTimeout(()=>{
+    noBtn.style.transform = "translate(0,0)";
+  }, 700);
+}
+
+noBtn.addEventListener("mouseover", escapeAndReturn);
+noBtn.addEventListener("touchstart", escapeAndReturn);
+</script>
+
+</body>
+</html>

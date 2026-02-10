@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',system-ui,-apple-system;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("https://png.pngtree.com/thumb_back/fw800/background/20240116/pngtree-clipart-happy-valentine-day-love-girl-and-boy-heart-tree-background-image_15611303.jpg") center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,0.96);
+  width:380px;
+  padding:40px 32px;
+  border-radius:32px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  animation:pop .8s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pop{
+  from{transform:scale(.8) translateY(40px);opacity:0}
+  to{transform:scale(1) translateY(0);opacity:1}
+}
+
+h1{
+  font-size:30px;
+  color:#ff2f6d;
+}
+
+h2{
+  font-size:22px;
+  color:#ff3366;
+  margin:15px 0 25px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#ff4d6d,#ff758c);
+  color:white;
+  box-shadow:0 12px 25px rgba(255,77,109,.45);
+}
+
+#noBtn{
+  background:#eee;
+  color:#555;
+  box-shadow:0 8px 18px rgba(0,0,0,.15);
+  position:relative;
+}
+
+#result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:700;
+  color:#ff2f6d;
+}
+
+#share{
+  display:none;
+  margin-top:18px;
+}
+
+#share a{
+  background:#25D366;
+  color:white;
+  padding:12px 18px;
+  border-radius:30px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="title"></h1>
+  <h2>Do you want to be my Valentine? 💖</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+
+  <div id="result"></div>
+
+  <!-- <div id="share"> 
+    <a id="waLink" target="_blank">Share on WhatsApp 💬</a>
+  </div>   -->
+</div>
+
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "Prashanth";
+const sender = params.get("sender") || "Rakshitha";
+
+const title = document.getElementById("title");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+const share = document.getElementById("share");
+const waLink = document.getElementById("waLink");
+const music = document.getElementById("music");
+
+title.innerText = `Hey ${name} 💕`;
+
+/* YES */
+yesBtn.onclick = () => {
+  music.currentTime = 0;
+  music.play();
+
+  result.innerHTML = `💍 FOREVER YES 💍<br>${name} & ${sender} 💖`;
+  share.style.display = "block";
+
+  waLink.href =
+    `https://wa.me/?text=${encodeURIComponent(
+      name + " said FOREVER YES to " + sender + " 💍💖"
+    )}`;
+};
+
+/* NO — ESCAPE THEN RETURN */
+let resetTimeout;
+function escapeAndReturn(){
+  clearTimeout(resetTimeout);
+
+  const x = Math.random()*220 - 110;
+  const y = Math.random()*120 - 60;
+  noBtn.style.transform =` translate(${x}px,${y}px)`;
+
+  resetTimeout = setTimeout(()=>{
+    noBtn.style.transform = "translate(0,0)";
+  }, 700);
+}
+
+noBtn.addEventListener("mouseover", escapeAndReturn);
+noBtn.addEventListener("touchstart", escapeAndReturn);
+</script>
+
+</body>
+</html>
